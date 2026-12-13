@@ -1,0 +1,864 @@
+[gd_scene format=3 uid="uid://ca5lrvbl4yk86"]
+
+[ext_resource type="PackedScene" uid="uid://b78ty4vypfh2" path="res://player/potato_player.tscn" id="1_r5hyl"]
+[ext_resource type="Script" uid="uid://ba2u6ye0mu4h5" path="res://table/table.gd" id="1_u28b8"]
+[ext_resource type="Texture2D" uid="uid://cbwyub25keqtf" path="res://art/Untitled_Artwork (2).png" id="2_ptjb6"]
+[ext_resource type="PackedScene" uid="uid://8x53sarbtf0r" path="res://crank/fryer_crank.tscn" id="3_i2265"]
+[ext_resource type="PackedScene" uid="uid://cnulub58xab5w" path="res://enemy/salty_enemy_spawner.tscn" id="5_u28b8"]
+[ext_resource type="Texture2D" uid="uid://65u6xkrf6nhb" path="res://art/rond_logos/rond_logo (1).png" id="6_vqym4"]
+[ext_resource type="Texture2D" uid="uid://c5ecfivy76gwk" path="res://art/rond_logos/rond_logo (2).png" id="7_ojy45"]
+[ext_resource type="Texture2D" uid="uid://ctwurtyxk2ulk" path="res://art/rond_logos/rond_logo (3).png" id="8_oo3le"]
+[ext_resource type="Texture2D" uid="uid://ijm73eg3jydg" path="res://art/rond_logos/rond_logo (4).png" id="9_lt1fl"]
+[ext_resource type="Texture2D" uid="uid://btbmnorgksiy5" path="res://art/rond_logos/rond_logo (5).png" id="10_tq8jq"]
+[ext_resource type="Texture2D" uid="uid://b6awjltrt7aos" path="res://art/rond_logos/rond_logo (6).png" id="11_lfs8y"]
+[ext_resource type="Texture2D" uid="uid://cupyo5vgsmm2g" path="res://art/rond_logos/rond_logo (7).png" id="12_uunrk"]
+[ext_resource type="Texture2D" uid="uid://10o876y1qgbx" path="res://art/rond_logos/rond_logo (8).png" id="13_at6e3"]
+[ext_resource type="Texture2D" uid="uid://bg4dlm8w1xssm" path="res://art/rond_logos/rond_logo (9).png" id="14_j3fyf"]
+[ext_resource type="Texture2D" uid="uid://dupeb68r3jxsv" path="res://art/rond_logos/rond_logo (10).png" id="15_es05r"]
+[ext_resource type="Texture2D" uid="uid://bqmpgjv5lis04" path="res://art/rond_logos/rond_logo (11).png" id="16_ketv8"]
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_l6h1h"]
+a = Vector2(1386, 9)
+b = Vector2(-8, 11)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_dmw5k"]
+a = Vector2(-393, 683)
+b = Vector2(12, -17)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_jv18u"]
+a = Vector2(2015, 5)
+b = Vector2(-20, 9)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_ptjb6"]
+a = Vector2(230, 681)
+b = Vector2(4, 4)
+
+[sub_resource type="Animation" id="Animation_vqym4"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("round_holder/RondLogo(11):visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("round_holder/RondLogo(11):modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("round_holder/RondLogo(1):visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("round_holder/RondLogo(2):visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("round_holder/RondLogo(3):visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("round_holder/RondLogo(4):visible")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("round_holder/RondLogo(5):visible")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("round_holder/RondLogo(6):visible")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("round_holder/RondLogo(7):visible")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("round_holder/RondLogo(8):visible")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("round_holder/RondLogo(9):visible")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("round_holder/RondLogo(10):visible")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("round_holder/RondLogo(9):modulate")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("round_holder/RondLogo(7):modulate")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("round_holder/RondLogo(5):modulate")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("round_holder/RondLogo(2):modulate")
+tracks/15/interp = 1
+tracks/15/loop_wrap = true
+tracks/15/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/16/type = "value"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("round_holder/RondLogo(1):modulate")
+tracks/16/interp = 1
+tracks/16/loop_wrap = true
+tracks/16/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/17/type = "value"
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/path = NodePath("round_holder/RondLogo(10):modulate")
+tracks/17/interp = 1
+tracks/17/loop_wrap = true
+tracks/17/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/18/type = "value"
+tracks/18/imported = false
+tracks/18/enabled = true
+tracks/18/path = NodePath("round_holder/RondLogo(3):modulate")
+tracks/18/interp = 1
+tracks/18/loop_wrap = true
+tracks/18/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/19/type = "value"
+tracks/19/imported = false
+tracks/19/enabled = true
+tracks/19/path = NodePath("round_holder/RondLogo(4):modulate")
+tracks/19/interp = 1
+tracks/19/loop_wrap = true
+tracks/19/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/20/type = "value"
+tracks/20/imported = false
+tracks/20/enabled = true
+tracks/20/path = NodePath("round_holder/RondLogo(8):modulate")
+tracks/20/interp = 1
+tracks/20/loop_wrap = true
+tracks/20/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/21/type = "value"
+tracks/21/imported = false
+tracks/21/enabled = true
+tracks/21/path = NodePath("round_holder/RondLogo(6):modulate")
+tracks/21/interp = 1
+tracks/21/loop_wrap = true
+tracks/21/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_u28b8"]
+resource_name = "round_1"
+length = 1.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("round_holder/RondLogo(11):visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("round_holder/RondLogo(11):modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("round_holder/RondLogo(1):visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("round_holder/RondLogo(2):visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("round_holder/RondLogo(3):visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("round_holder/RondLogo(4):visible")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("round_holder/RondLogo(5):visible")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("round_holder/RondLogo(6):visible")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("round_holder/RondLogo(7):visible")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("round_holder/RondLogo(8):visible")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("round_holder/RondLogo(9):visible")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("round_holder/RondLogo(10):visible")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_uunrk"]
+resource_name = "round_10"
+length = 1.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("round_holder/RondLogo(4):visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("round_holder/RondLogo(4):modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_at6e3"]
+resource_name = "round_11"
+length = 1.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("round_holder/RondLogo(3):visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("round_holder/RondLogo(3):modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_ojy45"]
+resource_name = "round_2"
+length = 1.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("round_holder/RondLogo(9):visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("round_holder/RondLogo(9):modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_oo3le"]
+resource_name = "round_3"
+length = 1.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("round_holder/RondLogo(7):visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("round_holder/RondLogo(7):modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_lt1fl"]
+resource_name = "round_4"
+length = 1.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("round_holder/RondLogo(5):visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("round_holder/RondLogo(5):modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_tq8jq"]
+resource_name = "round_5"
+length = 1.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("round_holder/RondLogo(2):visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("round_holder/RondLogo(2):modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_lfs8y"]
+resource_name = "round_6"
+length = 1.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("round_holder/RondLogo(1):visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("round_holder/RondLogo(1):modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_j3fyf"]
+resource_name = "round_7"
+length = 1.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("round_holder/RondLogo(10):visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("round_holder/RondLogo(10):modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_es05r"]
+resource_name = "round_8"
+length = 1.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("round_holder/RondLogo(8):visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("round_holder/RondLogo(8):modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_ketv8"]
+resource_name = "round_9"
+length = 1.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("round_holder/RondLogo(6):visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("round_holder/RondLogo(6):modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_shk1j"]
+_data = {
+&"RESET": SubResource("Animation_vqym4"),
+&"round_1": SubResource("Animation_u28b8"),
+&"round_10": SubResource("Animation_uunrk"),
+&"round_11": SubResource("Animation_at6e3"),
+&"round_2": SubResource("Animation_ojy45"),
+&"round_3": SubResource("Animation_oo3le"),
+&"round_4": SubResource("Animation_lt1fl"),
+&"round_5": SubResource("Animation_tq8jq"),
+&"round_6": SubResource("Animation_lfs8y"),
+&"round_7": SubResource("Animation_j3fyf"),
+&"round_8": SubResource("Animation_es05r"),
+&"round_9": SubResource("Animation_ketv8")
+}
+
+[node name="table" type="Node2D" unique_id=758702263]
+y_sort_enabled = true
+script = ExtResource("1_u28b8")
+
+[node name="fryer_crank" parent="." unique_id=909610609 instance=ExtResource("3_i2265")]
+position = Vector2(650, 74.99999)
+scale = Vector2(0.99999994, 0.99999994)
+
+[node name="table_floor" type="Sprite2D" parent="." unique_id=365361633]
+position = Vector2(-407, -211)
+texture = ExtResource("2_ptjb6")
+offset = Vector2(997, 501)
+
+[node name="collisions" type="StaticBody2D" parent="." unique_id=1370974652]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="collisions" unique_id=1946976958]
+position = Vector2(-25, -25)
+shape = SubResource("SegmentShape2D_l6h1h")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="collisions" unique_id=866599474]
+position = Vector2(-20, -31)
+shape = SubResource("SegmentShape2D_dmw5k")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="collisions" unique_id=422377741]
+position = Vector2(-411, 613)
+shape = SubResource("SegmentShape2D_jv18u")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="collisions" unique_id=2065809616]
+position = Vector2(1345, -45)
+shape = SubResource("SegmentShape2D_ptjb6")
+
+[node name="salty_enemy_spawner" parent="." unique_id=36027341 instance=ExtResource("5_u28b8")]
+position = Vector2(-47, 450)
+
+[node name="salty_enemy_spawner2" parent="." unique_id=807354362 instance=ExtResource("5_u28b8")]
+position = Vector2(1258, 485)
+
+[node name="potato_player" parent="." unique_id=501539441 instance=ExtResource("1_r5hyl")]
+position = Vector2(565, 256)
+
+[node name="Camera2D" type="Camera2D" parent="potato_player" unique_id=2080217540]
+zoom = Vector2(0.75, 0.75)
+limit_left = -411
+limit_top = -212
+limit_right = 1592
+limit_bottom = 792
+
+[node name="round_animations" type="AnimationPlayer" parent="." unique_id=584676409]
+libraries/ = SubResource("AnimationLibrary_shk1j")
+
+[node name="round_holder" type="Node2D" parent="." unique_id=1563104372]
+position = Vector2(281, 374)
+scale = Vector2(0.44, 0.44)
+
+[node name="RondLogo(1)" type="Sprite2D" parent="round_holder" unique_id=80301163]
+visible = false
+modulate = Color(1, 1, 1, 0)
+position = Vector2(735, 198)
+texture = ExtResource("6_vqym4")
+
+[node name="RondLogo(2)" type="Sprite2D" parent="round_holder" unique_id=1329090933]
+visible = false
+modulate = Color(1, 1, 1, 0)
+position = Vector2(735, 198)
+texture = ExtResource("7_ojy45")
+
+[node name="RondLogo(3)" type="Sprite2D" parent="round_holder" unique_id=1274320]
+visible = false
+modulate = Color(1, 1, 1, 0)
+position = Vector2(735, 198)
+texture = ExtResource("8_oo3le")
+
+[node name="RondLogo(4)" type="Sprite2D" parent="round_holder" unique_id=1562078273]
+visible = false
+modulate = Color(1, 1, 1, 0)
+position = Vector2(735, 198)
+texture = ExtResource("9_lt1fl")
+
+[node name="RondLogo(5)" type="Sprite2D" parent="round_holder" unique_id=15083773]
+visible = false
+modulate = Color(1, 1, 1, 0)
+position = Vector2(735, 198)
+texture = ExtResource("10_tq8jq")
+
+[node name="RondLogo(6)" type="Sprite2D" parent="round_holder" unique_id=1468582293]
+visible = false
+modulate = Color(1, 1, 1, 0)
+position = Vector2(735, 198)
+texture = ExtResource("11_lfs8y")
+
+[node name="RondLogo(7)" type="Sprite2D" parent="round_holder" unique_id=1408396278]
+visible = false
+modulate = Color(1, 1, 1, 0)
+position = Vector2(735, 198)
+texture = ExtResource("12_uunrk")
+
+[node name="RondLogo(8)" type="Sprite2D" parent="round_holder" unique_id=1034513405]
+visible = false
+modulate = Color(1, 1, 1, 0)
+position = Vector2(735, 198)
+texture = ExtResource("13_at6e3")
+
+[node name="RondLogo(9)" type="Sprite2D" parent="round_holder" unique_id=390022710]
+visible = false
+modulate = Color(1, 1, 1, 0)
+position = Vector2(735, 198)
+texture = ExtResource("14_j3fyf")
+
+[node name="RondLogo(10)" type="Sprite2D" parent="round_holder" unique_id=1276587784]
+visible = false
+modulate = Color(1, 1, 1, 0)
+position = Vector2(735, 198)
+texture = ExtResource("15_es05r")
+
+[node name="RondLogo(11)" type="Sprite2D" parent="round_holder" unique_id=689424804]
+modulate = Color(1, 1, 1, 0)
+position = Vector2(735, 198)
+texture = ExtResource("16_ketv8")

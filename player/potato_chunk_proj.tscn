@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://hkxe40bqtr5f"]
+
+[ext_resource type="Texture2D" uid="uid://sysyin8c5ou2" path="res://art/potato_bullet.png" id="1_6vj6r"]
+[ext_resource type="Script" uid="uid://cvb4d0j1hycq2" path="res://player/potato_chunk_proj.gd" id="1_rxn8w"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_6vj6r"]
+radius = 40.04997
+
+[node name="potato_chunk_proj" type="Area2D" unique_id=354445800]
+z_index = 1
+collision_layer = 0
+collision_mask = 5
+script = ExtResource("1_rxn8w")
+potato_chunk_spd = 1000.0
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=76440700]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_6vj6r")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=818949286]
+scale = Vector2(0.5, 0.5)
+shape = SubResource("CircleShape2D_6vj6r")
+
+[node name="lifetime" type="Timer" parent="." unique_id=230549613]
+wait_time = 2.0
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="timeout" from="lifetime" to="." method="_on_lifetime_timeout"]

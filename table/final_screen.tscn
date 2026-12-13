@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://b8golmpqmuf6l"]
+
+[ext_resource type="Texture2D" uid="uid://b1ixahaefrbgc" path="res://art/Untitled_Artwork (9).png" id="1_fhy76"]
+
+[node name="final_screen" type="Control" unique_id=780138825]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=394215218]
+position = Vector2(576.00006, 331)
+scale = Vector2(0.511, 0.511)
+texture = ExtResource("1_fhy76")

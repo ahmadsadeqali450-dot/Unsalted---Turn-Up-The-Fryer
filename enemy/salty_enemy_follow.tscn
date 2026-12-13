@@ -1,0 +1,110 @@
+[gd_scene format=3 uid="uid://dbemptyjnleju"]
+
+[ext_resource type="Script" uid="uid://bets3buuoeccu" path="res://enemy/salty_enemy_follow.gd" id="1_jtetq"]
+[ext_resource type="Texture2D" uid="uid://db7o77857285h" path="res://art/salt_enemy_death.png" id="2_2jbts"]
+[ext_resource type="Texture2D" uid="uid://b01jhw8p4ixs0" path="res://art/salt_enemy.png" id="2_jtetq"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_npt4k"]
+atlas = ExtResource("2_2jbts")
+region = Rect2(225, 0, 75, 75)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gy64c"]
+atlas = ExtResource("2_2jbts")
+region = Rect2(150, 0, 75, 75)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qhlo6"]
+atlas = ExtResource("2_2jbts")
+region = Rect2(75, 0, 75, 75)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xnbmx"]
+atlas = ExtResource("2_2jbts")
+region = Rect2(0, 0, 75, 75)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2jbts"]
+atlas = ExtResource("2_jtetq")
+region = Rect2(0, 0, 75, 75)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w0uaf"]
+atlas = ExtResource("2_jtetq")
+region = Rect2(75, 0, 75, 75)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mjnac"]
+atlas = ExtResource("2_jtetq")
+region = Rect2(150, 0, 75, 75)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lcgqo"]
+atlas = ExtResource("2_jtetq")
+region = Rect2(225, 0, 75, 75)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_oleuc"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_npt4k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gy64c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qhlo6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xnbmx")
+}],
+"loop": 0,
+"name": &"death",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2jbts")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w0uaf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mjnac")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lcgqo")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 10.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_l6h1h"]
+size = Vector2(64, 59)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jtetq"]
+size = Vector2(68, 61)
+
+[node name="salty_enemy_follow" type="CharacterBody2D" unique_id=978230417 groups=["enemy"]]
+collision_layer = 4
+script = ExtResource("1_jtetq")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1208074492]
+sprite_frames = SubResource("SpriteFrames_oleuc")
+animation = &"death"
+autoplay = "walk"
+frame = 3
+frame_progress = 1.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1680236455]
+position = Vector2(2, -1.5)
+shape = SubResource("RectangleShape2D_l6h1h")
+
+[node name="detect_player" type="Area2D" parent="." unique_id=1363473084 groups=["enemy"]]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="detect_player" unique_id=17170441]
+position = Vector2(2, -1.5)
+shape = SubResource("RectangleShape2D_jtetq")
+
+[node name="cooldown_timer" type="Timer" parent="." unique_id=164072302]
+wait_time = 1.5
+
+[connection signal="body_entered" from="detect_player" to="." method="_on_detect_player_body_entered"]
+[connection signal="body_exited" from="detect_player" to="." method="_on_detect_player_body_exited"]
+[connection signal="timeout" from="cooldown_timer" to="." method="_on_cooldown_timer_timeout"]

@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://8x53sarbtf0r"]
+
+[ext_resource type="Texture2D" uid="uid://bre5fsya4es1d" path="res://art/Untitled_Artwork (1).png" id="1_8ikhk"]
+[ext_resource type="Script" uid="uid://cih5p5r5k364j" path="res://crank/fryer_crank.gd" id="1_d5yvr"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_d5yvr"]
+radius = 90.0
+height = 424.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_i2265"]
+radius = 303.0264
+
+[node name="fryer_crank" type="StaticBody2D" unique_id=1599009003 groups=["other_objects"]]
+script = ExtResource("1_d5yvr")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1953546595]
+position = Vector2(0, -106)
+texture = ExtResource("1_8ikhk")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=403010084]
+position = Vector2(-28, -76)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_d5yvr")
+
+[node name="detection_area" type="Area2D" parent="." unique_id=64808897]
+position = Vector2(0, -106)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="detection_area" unique_id=1012900300]
+position = Vector2(-29, 31)
+shape = SubResource("CircleShape2D_i2265")
+
+[connection signal="body_entered" from="detection_area" to="." method="_on_detection_area_body_entered"]
+[connection signal="body_exited" from="detection_area" to="." method="_on_detection_area_body_exited"]

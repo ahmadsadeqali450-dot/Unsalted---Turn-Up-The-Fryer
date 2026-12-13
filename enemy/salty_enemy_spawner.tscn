@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://cnulub58xab5w"]
+
+[ext_resource type="Script" uid="uid://de033b2or441c" path="res://enemy/salty_enemy_spawner.gd" id="1_tj36d"]
+[ext_resource type="Texture2D" uid="uid://crplspypchjsd" path="res://art/salt_spawner.png" id="1_ubjxe"]
+[ext_resource type="PackedScene" uid="uid://dbemptyjnleju" path="res://enemy/salty_enemy_follow.tscn" id="2_vax8y"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ubjxe"]
+radius = 25.0
+height = 154.0
+
+[node name="salty_enemy_spawner" type="Node2D" unique_id=36027341 groups=["other_objects"]]
+script = ExtResource("1_tj36d")
+enemy_scene = ExtResource("2_vax8y")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1531383026]
+position = Vector2(0, -126.000015)
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("1_ubjxe")
+
+[node name="collision" type="StaticBody2D" parent="." unique_id=52305643 groups=["other_objects"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="collision" unique_id=1797505270]
+position = Vector2(-8, -9)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_ubjxe")
+
+[node name="spawnpoint_1" type="Marker2D" parent="." unique_id=225800438]
+position = Vector2(0, -183)
+
+[node name="spawnpoint_2" type="Marker2D" parent="." unique_id=1158043820]
+position = Vector2(0, 96)
+
+[node name="spawnpoint_3" type="Marker2D" parent="." unique_id=944818061]
+position = Vector2(-148, -98)
+
+[node name="spawnpoint_4" type="Marker2D" parent="." unique_id=1356870593]
+position = Vector2(139, -97)
+
+[node name="spawn_timer" type="Timer" parent="." unique_id=1855685025]
+
+[connection signal="timeout" from="spawn_timer" to="." method="_on_spawn_timer_timeout"]
