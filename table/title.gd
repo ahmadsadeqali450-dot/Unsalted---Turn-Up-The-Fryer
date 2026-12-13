@@ -11,7 +11,7 @@ func _process(delta: float) -> void:
 
 
 func _on_start_pressed() -> void:
-	get_tree().change_scene_to_file("res://table/table.tscn")
+	get_tree().change_scene_to_file("res://Unsalted - Turn Up The Fryer/table/table.tscn")
 
 
 func _on_quit_pressed() -> void:
