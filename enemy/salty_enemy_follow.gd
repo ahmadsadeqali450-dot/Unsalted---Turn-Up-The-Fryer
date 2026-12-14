@@ -12,7 +12,7 @@ var current_state = enemy_states.chase
 var player : Node2D
 var is_dying := false
 
-var health := 0.0
+var health := 10.0
 var enemy_spd := 0.0
 
 var direction : Vector2
@@ -28,8 +28,13 @@ var player_in_attack_range := false
 
 func _ready() -> void:
 	player = get_tree().get_first_node_in_group("player")
+	
+	
 	health = GameManager.base_enemy_health
 	enemy_spd = GameManager.base_enemy_spd
+	
+	$ProgressBar.max_value = health
+	$ProgressBar.value = health
 	
 	print("Health: ", health, " Speed: ", enemy_spd)
 
@@ -64,6 +69,7 @@ func _physics_process(delta: float) -> void:
 	
 	elif direction.x > 0:
 		enemy_animations.flip_h = true
+	
 	
 	move_and_slide()
 
@@ -126,10 +132,11 @@ func _on_cooldown_timer_timeout() -> void:
 func take_damage(damage : float) -> void:
 	
 	health -= damage
-	
+	$ProgressBar.value = health
 	apply_knockback()
 	
 	if health <= 0.0:
+		$detect_player.process_mode = Node.PROCESS_MODE_DISABLED
 		current_state = enemy_states.death
 
 func apply_knockback():
