@@ -67,6 +67,12 @@ func _physics_process(delta: float) -> void:
 	elif animation.flip_h == false:
 		muzzle = $rightmuzzle
 	
+	if Input.is_action_just_pressed("escape"):
+		$PlayerUI/pause_screen.show()
+		get_tree().paused = true
+	
+	update_health()
+	
 	# handle shooting
 	
 	if Input.is_action_just_pressed("throw"):
@@ -86,11 +92,13 @@ func take_damage(damage, attacker_position) -> void:
 	
 	health -= damage
 	print(health)
+	update_health()
 	
 	apply_knockback(attacker_position)
 	
 	if health <= 0:
-		get_tree().change_scene_to_file("res://table/title.tscn")
+		GameManager.reset_upgrades()
+		get_tree().change_scene_to_file("res://Unsalted - Turn Up The Fryer/table/title.tscn")
 
 func throw():
 	
@@ -130,3 +138,18 @@ func play_heal_upgrade_animation():
 func play_faster_bullets_upgrade_animation():
 	
 	$upgrade_animations.play("proj_spd_up")
+
+
+func _on_resume_pressed() -> void:
+	get_tree().paused = false
+	$PlayerUI/pause_screen.hide()
+
+
+func _on_exit_pressed() -> void:
+	GameManager.reset_upgrades()
+	get_tree().paused = false
+	get_tree().change_scene_to_file("res://Unsalted - Turn Up The Fryer/table/title.tscn")
+
+func update_health():
+	
+	$PlayerUI/ProgressBar.value = health
