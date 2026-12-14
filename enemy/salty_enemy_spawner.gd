@@ -25,7 +25,23 @@ func _process(_delta: float) -> void:
 
 func spawn_enemy():
 	
-	spawn_timer.wait_time = randf_range(2.0, 5.0)
+	if GameManager.current_round == 1:
+		spawn_timer.wait_time = randf_range(2.0, 5.0)
+	
+	if GameManager.current_round == 2:
+		spawn_timer.wait_time = randf_range(2.0, 4.0)
+	
+	if GameManager.current_round == 4:
+		spawn_timer.wait_time = randf_range(2.0, 3.0)
+	
+	if GameManager.current_round == 7:
+		spawn_timer.wait_time = randf_range(1.5, 2.0)
+	
+	if GameManager.current_round == 9:
+		spawn_timer.wait_time = randf_range(1.0, 2.0)
+	
+	if GameManager.current_round == 11:
+		spawn_timer.wait_time = randf_range(0.75, 1.5)
 	
 	var spawn_point = spawn_points.pick_random()
 	var enemy_instantiate = enemy_scene.instantiate()
