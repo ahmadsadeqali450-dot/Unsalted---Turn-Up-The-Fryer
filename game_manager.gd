@@ -127,11 +127,25 @@ func next_round():
 		base_enemy_health += 1.0
 		base_enemy_spd += 10.0
 		
+		
 		round_complete = false
 
+
+func reset_upgrades():
+	
+	base_player_health = 10.0
+	base_bullet_spd = 900.0 
+	base_player_damage = 2.0
+	
+	current_round = 1
+	enemy_quota = 10
+	enemies_defeated = 0
+	
+	base_enemy_health = 4.0
+	base_enemy_spd = 250.0
 
 
 func go_to_end_screen():
 	
 	if final_round_finished == true:
-		get_tree().change_scene_to_file("res://table/final_screen.tscn")
+		get_tree().change_scene_to_file("res://Unsalted - Turn Up The Fryer/table/final_screen.tscn")
